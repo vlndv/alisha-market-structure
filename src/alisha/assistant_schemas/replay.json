@@ -1,0 +1,298 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:ragnatela:prospective-confirmation-packet:v1",
+  "type": "object",
+  "required": [
+    "schema",
+    "strategy",
+    "strategy_version",
+    "evidence_mode",
+    "execution_authorized",
+    "specification_hash",
+    "source_snapshot_sha256",
+    "source",
+    "event_at",
+    "market_cutoff",
+    "sequence_id",
+    "sweep_at",
+    "level_id",
+    "direction",
+    "stage",
+    "status",
+    "confirmed_stages",
+    "missing_stages",
+    "transitions",
+    "directional_context",
+    "contradictions",
+    "invalidation_boundary",
+    "invalidation_rule",
+    "statistical_status",
+    "independent_timestamp_status",
+    "outcome_status",
+    "coverage"
+  ],
+  "properties": {
+    "schema": {
+      "const": "RAGNATELA_PROSPECTIVE_CONFIRMATION_PACKET_V1"
+    },
+    "strategy": {
+      "const": "ALISHA_V1_STRICT"
+    },
+    "strategy_version": {
+      "const": "1.0.0"
+    },
+    "evidence_mode": {
+      "const": "FORWARD_CHAINED_HISTORICAL_REPLAY"
+    },
+    "execution_authorized": {
+      "const": false
+    },
+    "specification_hash": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "source_snapshot_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "source": {
+      "type": "object",
+      "required": [
+        "provider",
+        "instrument",
+        "basis",
+        "interval_seconds",
+        "candle_close_at",
+        "provider_available_at",
+        "simulated_receipt_at",
+        "archive_available_at",
+        "source_record_id",
+        "source_receipt_hash"
+      ],
+      "properties": {
+        "provider": {
+          "type": "string"
+        },
+        "instrument": {
+          "const": "XAUUSD"
+        },
+        "basis": {
+          "const": "BID"
+        },
+        "interval_seconds": {
+          "const": 300
+        },
+        "candle_close_at": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "provider_available_at": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "simulated_receipt_at": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "archive_available_at": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "source_record_id": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "source_receipt_hash": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      }
+    },
+    "event_at": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "market_cutoff": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "sequence_id": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "sweep_at": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "level_id": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "direction": {
+      "enum": [
+        -1,
+        1
+      ]
+    },
+    "stage": {
+      "enum": [
+        "LEVEL_ELIGIBLE",
+        "SWEEP_OBSERVED",
+        "RECLAIM_CONFIRMED",
+        "DISPLACEMENT_CONFIRMED",
+        "MSS_CONFIRMED",
+        "RETRACEMENT_OBSERVED",
+        "DEFENCE_CONFIRMED",
+        "SETUP_CONFIRMED"
+      ]
+    },
+    "status": {
+      "enum": [
+        "NO_SETUP",
+        "WAIT",
+        "SETUP_CONFIRMED",
+        "INVALIDATED",
+        "EXPIRED",
+        "INSUFFICIENT_DATA"
+      ]
+    },
+    "confirmed_stages": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "LEVEL_ELIGIBLE",
+          "SWEEP_OBSERVED",
+          "RECLAIM_CONFIRMED",
+          "DISPLACEMENT_CONFIRMED",
+          "MSS_CONFIRMED",
+          "RETRACEMENT_OBSERVED",
+          "DEFENCE_CONFIRMED",
+          "SETUP_CONFIRMED"
+        ]
+      }
+    },
+    "missing_stages": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "LEVEL_ELIGIBLE",
+          "SWEEP_OBSERVED",
+          "RECLAIM_CONFIRMED",
+          "DISPLACEMENT_CONFIRMED",
+          "MSS_CONFIRMED",
+          "RETRACEMENT_OBSERVED",
+          "DEFENCE_CONFIRMED",
+          "SETUP_CONFIRMED"
+        ]
+      }
+    },
+    "transitions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "at",
+          "state",
+          "previous",
+          "rule",
+          "ids"
+        ],
+        "properties": {
+          "at": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "state": {
+            "type": "string"
+          },
+          "previous": {
+            "type": "string"
+          },
+          "rule": {
+            "type": "string"
+          },
+          "ids": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            }
+          }
+        }
+      }
+    },
+    "directional_context": {
+      "type": "object",
+      "required": [
+        "H4",
+        "H1",
+        "atr_bin",
+        "session",
+        "fingerprint"
+      ]
+    },
+    "contradictions": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "H4",
+          "H1"
+        ]
+      }
+    },
+    "invalidation_boundary": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "invalidation_rule": {
+      "type": "string"
+    },
+    "statistical_status": {
+      "const": "INSUFFICIENT_PROSPECTIVE_EVIDENCE"
+    },
+    "independent_timestamp_status": {
+      "const": "NOT_INDEPENDENTLY_WITNESSED"
+    },
+    "outcome_status": {
+      "enum": [
+        "NOT_SCHEDULED",
+        "SEPARATE_WORKER"
+      ]
+    },
+    "coverage": {
+      "enum": [
+        "OBSERVED_TO_CUTOFF",
+        "SOURCE_END_RIGHT_CENSORED"
+      ]
+    }
+  },
+  "if": {
+    "properties": {
+      "status": {
+        "const": "SETUP_CONFIRMED"
+      }
+    }
+  },
+  "then": {
+    "properties": {
+      "stage": {
+        "const": "SETUP_CONFIRMED"
+      },
+      "confirmed_stages": {
+        "minItems": 8
+      },
+      "missing_stages": {
+        "maxItems": 0
+      },
+      "outcome_status": {
+        "const": "SEPARATE_WORKER"
+      }
+    }
+  }
+}

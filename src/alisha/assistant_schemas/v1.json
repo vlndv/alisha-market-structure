@@ -1,0 +1,337 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:ragnatela:schema:trade-confirmation-packet:v1",
+  "type": "object",
+  "required": [
+    "schema",
+    "schema_version",
+    "strategy",
+    "strategy_version",
+    "instrument",
+    "data_source",
+    "analysis_cutoff",
+    "known_at",
+    "mode",
+    "direction",
+    "stage",
+    "status",
+    "liquidity_level",
+    "higher_timeframe",
+    "missing",
+    "contradictions",
+    "uncertainty",
+    "evidence",
+    "freshness",
+    "invalidation_rule",
+    "historical_comparison",
+    "historical_edge",
+    "research_snapshot_sha256",
+    "specification_sha256",
+    "calculation_version",
+    "execution_authorized",
+    "source_observation_ids",
+    "sequence_id"
+  ],
+  "properties": {
+    "schema": {
+      "const": "RAGNATELA_TRADE_CONFIRMATION_PACKET_V1"
+    },
+    "schema_version": {
+      "const": 1
+    },
+    "strategy": {
+      "const": "ALISHA_V1"
+    },
+    "strategy_version": {
+      "const": "1.0.0"
+    },
+    "instrument": {
+      "const": "XAUUSD"
+    },
+    "data_source": {
+      "const": "HISTDATA_BID_M5"
+    },
+    "analysis_cutoff": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "known_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "mode": {
+      "const": "RETROSPECTIVE_RESEARCH"
+    },
+    "direction": {
+      "enum": [
+        "BUY",
+        "SELL",
+        null
+      ]
+    },
+    "stage": {
+      "enum": [
+        "NO_SETUP",
+        "LEVEL_ELIGIBLE",
+        "SWEEP_OBSERVED",
+        "RECLAIM_CONFIRMED",
+        "DISPLACEMENT_CONFIRMED",
+        "MSS_CONFIRMED",
+        "RETRACEMENT_OBSERVED",
+        "DEFENCE_CONFIRMED",
+        "SETUP_CONFIRMED"
+      ]
+    },
+    "status": {
+      "enum": [
+        "NO_SETUP",
+        "WAIT",
+        "INVALIDATED",
+        "EXPIRED",
+        "INSUFFICIENT_DATA",
+        "SETUP_CONFIRMED"
+      ]
+    },
+    "liquidity_level": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "higher_timeframe": {
+      "type": "object"
+    },
+    "missing": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "contradictions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "uncertainty": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "evidence": {
+      "type": "object",
+      "required": [
+        "SWEEP_OBSERVED",
+        "RECLAIM_CONFIRMED",
+        "DISPLACEMENT_CONFIRMED",
+        "MSS_CONFIRMED",
+        "RETRACEMENT_OBSERVED",
+        "DEFENCE_CONFIRMED"
+      ],
+      "properties": {
+        "SWEEP_OBSERVED": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/transition"
+            }
+          ]
+        },
+        "RECLAIM_CONFIRMED": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/transition"
+            }
+          ]
+        },
+        "DISPLACEMENT_CONFIRMED": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/transition"
+            }
+          ]
+        },
+        "MSS_CONFIRMED": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/transition"
+            }
+          ]
+        },
+        "RETRACEMENT_OBSERVED": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/transition"
+            }
+          ]
+        },
+        "DEFENCE_CONFIRMED": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/transition"
+            }
+          ]
+        }
+      }
+    },
+    "freshness": {
+      "type": "object",
+      "required": [
+        "last_completed_close",
+        "age_seconds",
+        "availability"
+      ],
+      "properties": {
+        "last_completed_close": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "age_seconds": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "availability": {
+          "type": "string"
+        }
+      }
+    },
+    "invalidation_rule": {
+      "type": "string"
+    },
+    "terminal_evidence": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "$ref": "#/$defs/transition"
+        }
+      ]
+    },
+    "historical_comparison": {
+      "type": "object",
+      "required": [
+        "analog_count"
+      ],
+      "properties": {
+        "analog_count": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "historical_edge": {
+      "type": "string"
+    },
+    "research_snapshot_sha256": {
+      "$ref": "#/$defs/hash"
+    },
+    "specification_sha256": {
+      "$ref": "#/$defs/hash"
+    },
+    "calculation_version": {
+      "const": "1.0.0"
+    },
+    "execution_authorized": {
+      "const": false
+    },
+    "source_observation_ids": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/hash"
+      }
+    },
+    "sequence_id": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "string"
+        }
+      ]
+    }
+  },
+  "$defs": {
+    "hash": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "transition": {
+      "type": "object",
+      "required": [
+        "at",
+        "previous",
+        "state",
+        "rule",
+        "ids",
+        "detail",
+        "strategy",
+        "version",
+        "causal_eligible",
+        "invalidation"
+      ],
+      "properties": {
+        "at": {
+          "type": "integer"
+        },
+        "previous": {
+          "type": "string"
+        },
+        "state": {
+          "type": "string"
+        },
+        "rule": {
+          "type": "string"
+        },
+        "ids": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/hash"
+          }
+        },
+        "detail": {
+          "type": "object"
+        },
+        "strategy": {
+          "const": "ALISHA_V1"
+        },
+        "version": {
+          "const": "1.0.0"
+        },
+        "causal_eligible": {
+          "const": true
+        },
+        "invalidation": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,258 @@
+{
+  "schema": "ALISHA_PUBLIC_RELEASE_MANIFEST_V1",
+  "package": "alisha",
+  "version": "1.0.0",
+  "licence": "Apache-2.0",
+  "runtime_dependencies": [],
+  "qualified_python": {
+    "311": {
+      "passed": 50,
+      "receipt_sha256": "fd6b33741bc4c46a559b5741b3cbfbdb2c216a44601b2ecb7eb024545e7e451c"
+    },
+    "314": {
+      "passed": 50,
+      "receipt_sha256": "2bb46f211dbe5c792bda8cf46f99131c3559df5466ea960194304600d0488a73"
+    }
+  },
+  "distribution_checks": {
+    "alisha-1.0.0-py3-none-any.whl": {
+      "sha256": "738cf8f4327febf04b6022ede7d7313ef2ddb51f14b29030e0401fc54222e2c6",
+      "files": 32
+    },
+    "alisha-1.0.0.tar.gz": {
+      "sha256": "5df03171563c1297dc5a6823a2dffa81b3219c6928fdd8d00ce49f256169b4a4",
+      "files": 61
+    }
+  },
+  "base_payload": {
+    ".gitattributes": {
+      "sha256": "a79691a93b46e49ce460c26ef22afcc03d6eca1e63bf2edbc20e96159510f6c9",
+      "bytes": 14
+    },
+    ".gitignore": {
+      "sha256": "a69f8e15d7e763b132199249f76ed2a78685546f130be16614678ed7dc95fb0e",
+      "bytes": 130
+    },
+    "COPYRIGHT.md": {
+      "sha256": "f0638ee92a610af5e839826813aded2638da9c4f3fd635ca02136598e262f530",
+      "bytes": 377
+    },
+    "docs/alisha_v2/CONTROL_DEFINITION_DEVIATION.md": {
+      "sha256": "e4c179245460ccb41d7687724f5dd21c28b128b84f48ca477520a112b9ad972d",
+      "bytes": 1559
+    },
+    "docs/alisha_v2/packet.schema.json": {
+      "sha256": "7cdb977fa8d36e38bdf8326d92f6a7495bd89925352f57ff8047eadbd4ece25b",
+      "bytes": 5269
+    },
+    "docs/alisha_v2/V2_RESEARCH_SPECIFICATION_LOCK.md": {
+      "sha256": "734352b4e3f50c4780ed21f0f7c334bcfeb03fd24e779b042d87acaa575864a0",
+      "bytes": 8824
+    },
+    "docs/alisha_v2/VARIANT_DESIGN.md": {
+      "sha256": "185e931ee27b6a284280cf071505ebd93760ab180c41d77d5d213d6c575438d0",
+      "bytes": 1003
+    },
+    "docs/API.md": {
+      "sha256": "e9f101f3f38c31d81198ee5c6bc68c293c1362dcce327bb15e58509f1e003810",
+      "bytes": 2419
+    },
+    "docs/INSTALLATION.md": {
+      "sha256": "edf2ec640c8133366d37df6a4e57da0f0739f4d96c5912798cf48159faf21cb4",
+      "bytes": 673
+    },
+    "docs/prospective_confirmation_v1/FROZEN_STRATEGY_SPECIFICATION.md": {
+      "sha256": "e4c745d0aed0b1c9690bfdd9c559ac14a9d496f6869aac68dfc3d7ce124b32ff",
+      "bytes": 3575
+    },
+    "docs/prospective_confirmation_v1/packet.schema.json": {
+      "sha256": "f75b1114c4cf6cf7738cdb9f47746a22d349c8fc05237276b7a32e4a29489b56",
+      "bytes": 6170
+    },
+    "docs/prospective_confirmation_v1/STATISTICAL_VALIDATION_PLAN.md": {
+      "sha256": "ee571c64aa2ee007e864dd3304e7d932cfb79d2f00012a3b8fa2dc36c1eb8213",
+      "bytes": 3775
+    },
+    "docs/RESEARCH.md": {
+      "sha256": "29fb2a68b7a72828690aa8e74dd266faba16737e5de2f5b793471282924d76c2",
+      "bytes": 1367
+    },
+    "docs/trade_confirmation_v1/CAUSAL_SWING_AND_MSS.md": {
+      "sha256": "8ea7898394269d14948dc394720a799115ee0fa3ba0710376b4fa14a924d1ed5",
+      "bytes": 770
+    },
+    "docs/trade_confirmation_v1/CONFIRMATION_STATE_MACHINE.md": {
+      "sha256": "31dab9baa1ca2b9199854f68e61223ddbd01b31f663fc933fcc20d162f18fa17",
+      "bytes": 835
+    },
+    "docs/trade_confirmation_v1/CONTROL_AND_PLACEBO_DESIGN.md": {
+      "sha256": "2d4d7754924a0192c4be5412a14df39374d322bd544263f48aa8aa2b84c4894d",
+      "bytes": 919
+    },
+    "docs/trade_confirmation_v1/LIQUIDITY_EVENT_DEFINITIONS.md": {
+      "sha256": "c0ab028a35f6522db16060b28584330650eeb7cfaef9445b5996739b4cab73f4",
+      "bytes": 1064
+    },
+    "docs/trade_confirmation_v1/packet.schema.json": {
+      "sha256": "dec68b4f6a25a3a5f75b401d4be6229c4c64cafe0aae2e83928fe40e0a27ab63",
+      "bytes": 6528
+    },
+    "docs/trade_confirmation_v1/RESEARCH_SPECIFICATION_LOCK.md": {
+      "sha256": "86a4bf4bce518970b7a86da6a35a82d1ca74a0cdef6394390a3c550ed1a9e1cc",
+      "bytes": 7413
+    },
+    "docs/trade_confirmation_v1/RETRACEMENT_AND_DEFENCE.md": {
+      "sha256": "c70efb0beefdac5416e4cfa3edb1e5287cab22071263663d56477ec01caeed3b",
+      "bytes": 1387
+    },
+    "LICENSE": {
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "bytes": 11358
+    },
+    "MANIFEST.in": {
+      "sha256": "40b1857f7464b681aff5a3691d037c195508091a3d2feebb4304e7a9016e1e65",
+      "bytes": 84
+    },
+    "pyproject.toml": {
+      "sha256": "70615ac563d6f9a3577c19e84b59fa83d3570ff14bffb2009841fef4a5c5ee01",
+      "bytes": 646
+    },
+    "README.md": {
+      "sha256": "9f4eaf8256492272aab8f713ecbcc19dfddad25b3e606fa26918ef3b24a14d91",
+      "bytes": 1720
+    },
+    "SECURITY.md": {
+      "sha256": "a80b1fb1d89282e23be6cae8b80ffa7500e813af60a8c9723279a48840809fba",
+      "bytes": 330
+    },
+    "src/alisha/__init__.py": {
+      "sha256": "d7c1f570e2e20cd14e3966ef6cd657d9b8ebcf00ca6e5e9f0bbb8982e4b0866a",
+      "bytes": 293
+    },
+    "src/alisha/alisha_v2.py": {
+      "sha256": "a9b7287e9f5f33820d6365d8ef8ae8bb7ad63d3bc6f789a70f7292d7a5da8c6a",
+      "bytes": 9717
+    },
+    "src/alisha/alisha_v2_build.py": {
+      "sha256": "419d4a141232d20b01e414b64b04674ade5e75812317d6bfbf6472899093df41",
+      "bytes": 18716
+    },
+    "src/alisha/alisha_v2_catalog.py": {
+      "sha256": "bd47f4daea38b18a096b3a6cc5e2a1ac881f28018dcaa195e97316188eb59c83",
+      "bytes": 13644
+    },
+    "src/alisha/alisha_v2_statistics.py": {
+      "sha256": "6cc1ba3a11193bb481efadeebf48ce09533c8062edd669a8826276b3b5748ac6",
+      "bytes": 7731
+    },
+    "src/alisha/api.py": {
+      "sha256": "378f2240a2d5b222b2667a823e2f499fa7f844c1cb318638194abf1c3ad44dfa",
+      "bytes": 7246
+    },
+    "src/alisha/archive.py": {
+      "sha256": "659a3c728d6d6a177fb473d7995e00317bb7d0e6dd3aed1a2e54adf3abfd54dc",
+      "bytes": 871
+    },
+    "src/alisha/assistant_adapter.py": {
+      "sha256": "16750f588ac0dcdf19b66e1bcb2d1415b5e2c96f345418bd8711b8e9cb9a076d",
+      "bytes": 5901
+    },
+    "src/alisha/assistant_evidence.py": {
+      "sha256": "dc4360b4e02f78b5e30bfd9ff803789c614bc7df510561f019adaf1565801b13",
+      "bytes": 18664
+    },
+    "src/alisha/assistant_schema.py": {
+      "sha256": "e1feea38a6851eca2b327b7e6b6863bbd286b8f11c9ed87b4dcdee4182f495d4",
+      "bytes": 4775
+    },
+    "src/alisha/assistant_schemas/.gitattributes": {
+      "sha256": "5c0ccd4346d40a9a257042b8a485544d843749688aee93ed1bcf52679a9a2441",
+      "bytes": 19
+    },
+    "src/alisha/assistant_schemas/interpretation.json": {
+      "sha256": "f17a3a346c09f369c0a3fcf050c1a09b796f59494327bdfa67599cc8d0f4692b",
+      "bytes": 4390
+    },
+    "src/alisha/assistant_schemas/replay.json": {
+      "sha256": "f75b1114c4cf6cf7738cdb9f47746a22d349c8fc05237276b7a32e4a29489b56",
+      "bytes": 6170
+    },
+    "src/alisha/assistant_schemas/selection.json": {
+      "sha256": "c988441446e35403c6d13665b1f89c0c0c86a3a0c4a5b1c0d6fbc4bb58b26733",
+      "bytes": 2074
+    },
+    "src/alisha/assistant_schemas/v1.json": {
+      "sha256": "dec68b4f6a25a3a5f75b401d4be6229c4c64cafe0aae2e83928fe40e0a27ab63",
+      "bytes": 6528
+    },
+    "src/alisha/assistant_schemas/v2.json": {
+      "sha256": "7cdb977fa8d36e38bdf8326d92f6a7495bd89925352f57ff8047eadbd4ece25b",
+      "bytes": 5269
+    },
+    "src/alisha/candles.py": {
+      "sha256": "f447922160e35c891b7e50f36bd38390bf6fb75424d279f3b56a9de9442a62ef",
+      "bytes": 970
+    },
+    "src/alisha/confirmation_assistant.py": {
+      "sha256": "1a39c599a2e0e2c36959f0857c209cead7c4d8935586ebe5bb81b86862b39f50",
+      "bytes": 18148
+    },
+    "src/alisha/confirmation_journal.py": {
+      "sha256": "25a81a4dbd742d29685eba63ceea9a8ec4de6d3b2a733257ac79f18c9e0961a2",
+      "bytes": 11512
+    },
+    "src/alisha/confirmation_outcomes.py": {
+      "sha256": "e1d6b3ec4f07a18a4c0768040138b729989fa022b23a76487e17199eae278d9b",
+      "bytes": 8983
+    },
+    "src/alisha/confirmation_protocol.py": {
+      "sha256": "b6ecf83b3737c0257cc69d345b7553050c697b141ed64eb3d54bef7aed78a24d",
+      "bytes": 4548
+    },
+    "src/alisha/confirmation_replay.py": {
+      "sha256": "bce199b68564ca527801c1445e5bbf4f658d978d9de4816a0de32462c1bb0a2f",
+      "bytes": 10917
+    },
+    "src/alisha/confirmation_research.py": {
+      "sha256": "762d595bebacfeac6911273b35c63cb36c74f61da110e9da23774c3df4eb396c",
+      "bytes": 9222
+    },
+    "src/alisha/trade_confirmation.py": {
+      "sha256": "610c3d356ea20ad121ad940477cad4803bda53985be41c99d48827b67a6f58db",
+      "bytes": 21151
+    },
+    "src/alisha/trade_confirmation_build.py": {
+      "sha256": "c48c3308400bbea6beebf1039b95d9a8bbd012aa07fb1a98ceac62dabf71f8d1",
+      "bytes": 15203
+    },
+    "src/alisha/trade_confirmation_catalog.py": {
+      "sha256": "b9e1f10eb1c557774249e0db7653fd22dc7d3f9e4ba7db04dd1b77bf1ccb5892",
+      "bytes": 12637
+    },
+    "src/alisha/trade_confirmation_statistics.py": {
+      "sha256": "8cb9fc4e22daea1a7daf747fa14fdadec06d27b196876263c9c5f0669dbb7e62",
+      "bytes": 12388
+    },
+    "tests/test_alisha_v2.py": {
+      "sha256": "2f215ada1aab0b521a46a1777bcdad444d272537dc75db83ad00a21340173110",
+      "bytes": 9819
+    },
+    "tests/test_llm_confirmation_assistant.py": {
+      "sha256": "2d4de4a295558cdb49a8f233c363881c7cd4cbcc13ed72901c182b1f5008f16d",
+      "bytes": 10127
+    },
+    "tests/test_prospective_confirmation.py": {
+      "sha256": "8ad03195cce0cb4a560a8547680d8ce687bcf2c0308306d37be29d96df750882",
+      "bytes": 13714
+    },
+    "tests/test_public_interface.py": {
+      "sha256": "f2873d474ec71e1c1812a370f134bc0557b48a98db6de7994f87ec9bbee2dcf1",
+      "bytes": 2260
+    },
+    "tests/test_trade_confirmation.py": {
+      "sha256": "d93f713696657823f6c51e92c0d497f487310171fe869b705fdc5707bc19f1bc",
+      "bytes": 8500
+    }
+  },
+  "git_policy": "New root commit. Verify exact objects and remote ref using the publication procedure."
+}

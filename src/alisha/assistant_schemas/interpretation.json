@@ -1,0 +1,208 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:ragnatela:assistant:interpretation:v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "source_packet",
+    "strategy",
+    "strategy_version",
+    "instrument",
+    "direction",
+    "deterministic_status",
+    "confirmation_stage",
+    "confirmed_evidence",
+    "missing_requirements",
+    "contradictions",
+    "historical_context",
+    "statistical_qualification",
+    "data_freshness",
+    "research_mode",
+    "explanation",
+    "verification",
+    "authority_verified",
+    "execution_authorized"
+  ],
+  "properties": {
+    "schema": {
+      "const": "RAGNATELA_LLM_INTERPRETATION_V1"
+    },
+    "source_packet": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "strategy": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "strategy_version": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "instrument": {
+      "const": "XAUUSD"
+    },
+    "direction": {
+      "enum": [
+        "BUY",
+        "SELL",
+        null
+      ]
+    },
+    "deterministic_status": {
+      "enum": [
+        "NO_SETUP",
+        "WAIT",
+        "SETUP_CONFIRMED",
+        "INVALIDATED",
+        "EXPIRED",
+        "INSUFFICIENT_DATA"
+      ]
+    },
+    "confirmation_stage": {
+      "enum": [
+        "LEVEL_ELIGIBLE",
+        "SWEEP_OBSERVED",
+        "RECLAIM_CONFIRMED",
+        "DISPLACEMENT_CONFIRMED",
+        "MSS_CONFIRMED",
+        "RETRACEMENT_OBSERVED",
+        "DEFENCE_CONFIRMED",
+        "SETUP_CONFIRMED",
+        "NO_SETUP",
+        null
+      ]
+    },
+    "confirmed_evidence": {
+      "type": "array",
+      "maxItems": 6,
+      "items": {
+        "type": "object",
+        "required": [
+          "stage",
+          "at",
+          "rule",
+          "observation_ids",
+          "evidence_prices"
+        ],
+        "properties": {
+          "stage": {
+            "enum": [
+              "LEVEL_ELIGIBLE",
+              "SWEEP_OBSERVED",
+              "RECLAIM_CONFIRMED",
+              "DISPLACEMENT_CONFIRMED",
+              "MSS_CONFIRMED",
+              "RETRACEMENT_OBSERVED",
+              "DEFENCE_CONFIRMED",
+              "SETUP_CONFIRMED",
+              "NO_SETUP"
+            ]
+          },
+          "at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "rule": {
+            "type": "string"
+          },
+          "observation_ids": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 2,
+            "items": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            }
+          },
+          "evidence_prices": {
+            "type": "object"
+          }
+        }
+      }
+    },
+    "missing_requirements": {
+      "type": "array",
+      "maxItems": 6,
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "LEVEL_ELIGIBLE",
+          "SWEEP_OBSERVED",
+          "RECLAIM_CONFIRMED",
+          "DISPLACEMENT_CONFIRMED",
+          "MSS_CONFIRMED",
+          "RETRACEMENT_OBSERVED",
+          "DEFENCE_CONFIRMED",
+          "SETUP_CONFIRMED",
+          "NO_SETUP"
+        ]
+      }
+    },
+    "contradictions": {
+      "type": "array",
+      "maxItems": 2,
+      "items": {
+        "type": "string"
+      }
+    },
+    "historical_context": {
+      "type": "object"
+    },
+    "statistical_qualification": {
+      "type": "object"
+    },
+    "data_freshness": {
+      "type": "object"
+    },
+    "research_mode": {
+      "enum": [
+        "RETROSPECTIVE_RESEARCH",
+        "FORWARD_CHAINED_HISTORICAL_REPLAY",
+        "EVIDENCE_UNAVAILABLE"
+      ]
+    },
+    "explanation": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 8000
+    },
+    "verification": {
+      "type": "object",
+      "required": [
+        "result",
+        "model_mode"
+      ],
+      "properties": {
+        "result": {
+          "enum": [
+            "FALLBACK",
+            "VERIFIED_SELECTION",
+            "EVIDENCE_REJECTED"
+          ]
+        },
+        "model_mode": {
+          "enum": [
+            "DETERMINISTIC_FALLBACK",
+            "VERIFIED_LOCAL_MODEL",
+            "SYNTHETIC_STUB",
+            "NOT_INVOKED"
+          ]
+        }
+      }
+    },
+    "authority_verified": {
+      "type": "boolean"
+    },
+    "execution_authorized": {
+      "const": false
+    }
+  }
+}
